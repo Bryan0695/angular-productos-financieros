@@ -52,14 +52,14 @@
           <td>
             <div class="logo-cell">
               <img
-                *ngIf="!logoErrors[p.id]"
+                *ngIf="!logoErrors()[p.id]"
                 class="logo"
                 [src]="p.logo"
                 (error)="onLogoError(p.id)"
                 [alt]="p.name"
               />
               <div
-                *ngIf="logoErrors[p.id]"
+                *ngIf="logoErrors()[p.id]"
                 class="avatar-fallback"
                 [attr.aria-label]="p.name"
               >

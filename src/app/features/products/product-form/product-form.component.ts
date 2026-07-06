@@ -1,4 +1,5 @@
 import { CommonModule } from '@angular/common';
+import { HttpErrorResponse } from '@angular/common/http';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -149,7 +150,7 @@ export class ProductFormComponent implements OnInit {
         );
         this.router.navigate(['/products']);
       },
-      error: (err: any) => {
+      error: (err: HttpErrorResponse & { friendlyMessage?: string }) => {
         this.submitting.set(false);
         if (!this.isEdit() && err?.status === 400) {
           this.form.controls.id.setErrors({ idExists: true });

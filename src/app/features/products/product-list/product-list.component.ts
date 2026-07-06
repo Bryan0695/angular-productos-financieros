@@ -45,7 +45,7 @@ export class ProductListComponent implements OnInit {
   readonly openMenuId = signal<string | null>(null);
   readonly productToDelete = signal<Product | null>(null);
 
-  logoErrors: Record<string, boolean> = {};
+  readonly logoErrors = signal<Record<string, boolean>>({});
 
   readonly filtered = computed(() => {
     const term = this.search().trim().toLowerCase();
@@ -150,7 +150,7 @@ export class ProductListComponent implements OnInit {
   }
 
   onLogoError(productId: string): void {
-    this.logoErrors[productId] = true;
+    this.logoErrors.update((errors) => ({ ...errors, [productId]: true }));
   }
 
   getInitials(name: string): string {
