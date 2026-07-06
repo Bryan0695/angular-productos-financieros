@@ -1,0 +1,96 @@
+<section class="page">
+  <!-- Barra superior: búsqueda (F2) + Agregar (F4) -->
+  <div class="toolbar">
+    <div class="search">
+      <input
+        type="text"
+        class="search__input"
+        placeholder="Buscar..."
+        [ngModel]="search()"
+        (ngModelChange)="onSearch($event)"
+        aria-label="Buscar productos"
+      />
+    </div>
+    <button type="button" class="btn btn--primary" (click)="goToCreate()">
+      Agregar
+    </button>
+  </div>
+  <app-skeleton *ngIf="loading()" [rows]="pageSize()"></app-skeleton>
+  <div *ngIf="loadError() && !loading()" class="state state--error">
+    <p>No se pudieron cargar los productos.</p>
+    <button type="button" class="btn btn--ghost" (click)="load()">
+      Reintentar
+    </button>
+  </div>
+  <div class="table-wrap" *ngIf="!loading() && !loadError()">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Logo</th>
+          <th>Nombre</th>
+          <th>
+            Descripción
+            <span class="info" title="Información del producto">&#9432;</span>
+          </th>
+          <th>
+            Fecha de liberación
+            <span class="info" title="Fecha de lanzamiento del producto"
+              >&#9432;</span
+            >
+          </th>
+          <th>
+            Fecha de reestructuración
+            <span class="info" title="Fecha de revisión del producto"
+              >&#9432;</span
+            >
+          </th>
+          <th aria-label="Acciones"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let p of visible(); trackBy: trackById">
+          <td>
+            <div class="logo-cell">
+              <img class="logo" [src]="p.logo" [alt]="p.name" />
+            </div>
+          </td>
+          <td>{{ p.name }}</td>
+          <td class="desc">{{ p.description }}</td>
+          <td>{{ p.date_release }}</td>
+          <td>{{ p.date_revision }}</td>
+          <td class="actions">
+            <button
+              type="button"
+              class="menu-trigger"
+              aria-label="Acciones"
+              (click)="toggleMenu(p.id); $event.stopPropagation()"
+            >
+              &#8942;
+            </button>
+            <ul class="menu" *ngIf="openMenuId() === p.id">
+              <li>
+                <button type="button" (click)="goToEdit(p)">Editar</button>
+              </li>
+            </ul>
+          </td>
+        </tr>
+
+        <tr *ngIf="resultsCount() === 0">
+          <td colspan="6" class="empty">No se encontraron productos.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="footer" *ngIf="!loading() && !loadError()">
+    <span class="results">{{ resultsCount() }} Resultados</span>
+    <select
+      class="page-size"
+      [ngModel]="pageSize()"
+      (ngModelChange)="onPageSizeChange($event)"
+      aria-label="Cantidad por página"
+    >
+      <option *ngFor="let size of pageSizes" [ngValue]="size">{{ size }}</option>
+    </select>
+  </div>
+</section>

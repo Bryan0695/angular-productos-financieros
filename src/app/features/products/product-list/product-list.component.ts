@@ -1,0 +1,120 @@
+import { CommonModule } from '@angular/common';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  HostListener,
+  OnInit,
+  computed,
+  inject,
+  signal,
+} from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { Product } from '@core/models/product.model';
+import { ProductService } from '@core/services/product.service';
+import { ToastService } from '@core/services/toast.service';
+import { SkeletonComponent } from '@shared/components/skeleton/skeleton.component';
+
+const PAGE_SIZES = [5, 10, 20] as const;
+
+@Component({
+  selector: 'app-product-list',
+  standalone: true,
+  imports: [CommonModule, FormsModule, SkeletonComponent],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  templateUrl: './product-list.component.html',
+  styleUrls: ['./product-list.component.scss'],
+})
+export class ProductListComponent implements OnInit {
+  private readonly productService = inject(ProductService);
+  private readonly toast = inject(ToastService);
+  private readonly router = inject(Router);
+  private readonly destroyRef = inject(DestroyRef);
+
+  readonly pageSizes = PAGE_SIZES;
+
+  readonly products = signal<Product[]>([]);
+  readonly loading = signal(true);
+  readonly loadError = signal(false);
+  readonly search = signal('');
+  readonly pageSize = signal<number>(PAGE_SIZES[0]);
+
+  readonly openMenuId = signal<string | null>(null);
+
+  readonly filtered = computed(() => {
+    const term = this.search().trim().toLowerCase();
+    if (!term) {
+      return this.products();
+    }
+    return this.products().filter(
+      (p) =>
+        p.name.toLowerCase().includes(term) ||
+        p.description.toLowerCase().includes(term) ||
+        p.id.toLowerCase().includes(term)
+    );
+  });
+
+  readonly visible = computed(() => this.filtered().slice(0, this.pageSize()));
+
+  readonly resultsCount = computed(() => this.filtered().length);
+
+  ngOnInit(): void {
+    this.load();
+  }
+
+  load(): void {
+    this.loading.set(true);
+    this.loadError.set(false);
+    this.productService
+      .getAll()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (products) => {
+          this.products.set(products);
+          this.loading.set(false);
+        },
+        error: () => {
+          this.loadError.set(true);
+          this.loading.set(false);
+        },
+      });
+  }
+
+  onSearch(value: string): void {
+    this.search.set(value);
+  }
+
+  onPageSizeChange(value: string | number): void {
+    this.pageSize.set(Number(value));
+  }
+
+  goToCreate(): void {
+    this.router.navigate(['/products/new']);
+  }
+
+  goToEdit(product: Product): void {
+    this.closeMenu();
+    this.router.navigate(['/products', product.id, 'edit']);
+  }
+
+  toggleMenu(id: string): void {
+    this.openMenuId.set(this.openMenuId() === id ? null : id);
+  }
+
+  closeMenu(): void {
+    this.openMenuId.set(null);
+  }
+
+  @HostListener('document:click')
+  onDocumentClick(): void {
+    if (this.openMenuId() !== null) {
+      this.closeMenu();
+    }
+  }
+
+  trackById(_index: number, product: Product): string {
+    return product.id;
+  }
+}
