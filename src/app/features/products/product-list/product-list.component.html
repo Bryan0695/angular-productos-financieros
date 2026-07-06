@@ -78,11 +78,17 @@
               aria-label="Acciones"
               aria-haspopup="menu"
               [attr.aria-expanded]="openMenuId() === p.id"
-              (click)="toggleMenu(p.id); $event.stopPropagation()"
+              (click)="toggleMenu(p.id, $event); $event.stopPropagation()"
             >
               &#8942;
             </button>
-            <ul class="menu" role="menu" *ngIf="openMenuId() === p.id">
+            <ul
+              class="menu"
+              role="menu"
+              *ngIf="openMenuId() === p.id"
+              [style.top.px]="menuPos()?.top"
+              [style.left.px]="menuPos()?.left"
+            >
               <li role="none">
                 <button type="button" role="menuitem" (click)="goToEdit(p)">
                   Editar

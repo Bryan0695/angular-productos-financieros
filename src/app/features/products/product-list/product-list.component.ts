@@ -43,6 +43,7 @@ export class ProductListComponent implements OnInit {
   readonly pageSize = signal<number>(PAGE_SIZES[0]);
 
   readonly openMenuId = signal<string | null>(null);
+  readonly menuPos = signal<{ top: number; left: number } | null>(null);
   readonly productToDelete = signal<Product | null>(null);
 
   readonly logoErrors = signal<Record<string, boolean>>({});
@@ -103,16 +104,33 @@ export class ProductListComponent implements OnInit {
     this.router.navigate(['/products', product.id, 'edit']);
   }
 
-  toggleMenu(id: string): void {
-    this.openMenuId.set(this.openMenuId() === id ? null : id);
+  toggleMenu(id: string, event?: MouseEvent): void {
+    if (this.openMenuId() === id) {
+      this.closeMenu();
+      return;
+    }
+    if (event) {
+      const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
+      this.menuPos.set({ top: rect.bottom + 4, left: rect.right - 150 });
+    }
+    this.openMenuId.set(id);
   }
 
   closeMenu(): void {
     this.openMenuId.set(null);
+    this.menuPos.set(null);
   }
 
   @HostListener('document:click')
   onDocumentClick(): void {
+    if (this.openMenuId() !== null) {
+      this.closeMenu();
+    }
+  }
+
+  @HostListener('window:scroll')
+  @HostListener('window:resize')
+  onViewportChange(): void {
     if (this.openMenuId() !== null) {
       this.closeMenu();
     }
