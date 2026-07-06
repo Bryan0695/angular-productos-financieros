@@ -3,6 +3,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   EventEmitter,
+  HostListener,
   Input,
   Output,
 } from '@angular/core';
@@ -14,8 +15,14 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="overlay" (click)="onCancel()">
-      <div class="modal" (click)="$event.stopPropagation()">
-        <p class="modal__message">{{ message }}</p>
+      <div
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="confirm-modal-message"
+        (click)="$event.stopPropagation()"
+      >
+        <p id="confirm-modal-message" class="modal__message">{{ message }}</p>
         <div class="modal__actions">
           <button type="button" class="btn btn--ghost" (click)="onCancel()">
             {{ cancelText }}
@@ -68,6 +75,11 @@ export class ConfirmModalComponent {
 
   @Output() confirm = new EventEmitter<void>();
   @Output() cancel = new EventEmitter<void>();
+
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    this.onCancel();
+  }
 
   onConfirm(): void {
     this.confirm.emit();

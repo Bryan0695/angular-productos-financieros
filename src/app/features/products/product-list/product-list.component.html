@@ -76,16 +76,25 @@
               type="button"
               class="menu-trigger"
               aria-label="Acciones"
+              aria-haspopup="menu"
+              [attr.aria-expanded]="openMenuId() === p.id"
               (click)="toggleMenu(p.id); $event.stopPropagation()"
             >
               &#8942;
             </button>
-            <ul class="menu" *ngIf="openMenuId() === p.id">
-              <li>
-                <button type="button" (click)="goToEdit(p)">Editar</button>
+            <ul class="menu" role="menu" *ngIf="openMenuId() === p.id">
+              <li role="none">
+                <button type="button" role="menuitem" (click)="goToEdit(p)">
+                  Editar
+                </button>
               </li>
-              <li>
-                <button type="button" class="danger" (click)="askDelete(p)">
+              <li role="none">
+                <button
+                  type="button"
+                  role="menuitem"
+                  class="danger"
+                  (click)="askDelete(p)"
+                >
                   Eliminar
                 </button>
               </li>
