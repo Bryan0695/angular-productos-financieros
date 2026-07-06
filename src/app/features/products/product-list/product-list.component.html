@@ -71,6 +71,11 @@
               <li>
                 <button type="button" (click)="goToEdit(p)">Editar</button>
               </li>
+              <li>
+                <button type="button" class="danger" (click)="askDelete(p)">
+                  Eliminar
+                </button>
+              </li>
             </ul>
           </td>
         </tr>
@@ -94,3 +99,11 @@
     </select>
   </div>
 </section>
+<app-confirm-modal
+  *ngIf="productToDelete() as target"
+  [message]="'¿Estás seguro de eliminar el producto ' + target.name + '?'"
+  confirmText="Confirmar"
+  cancelText="Cancelar"
+  (confirm)="confirmDelete()"
+  (cancel)="cancelDelete()"
+></app-confirm-modal>

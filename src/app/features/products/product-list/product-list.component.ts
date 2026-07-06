@@ -15,6 +15,7 @@ import { Router } from '@angular/router';
 import { Product } from '@core/models/product.model';
 import { ProductService } from '@core/services/product.service';
 import { ToastService } from '@core/services/toast.service';
+import { ConfirmModalComponent } from '@shared/components/confirm-modal/confirm-modal.component';
 import { SkeletonComponent } from '@shared/components/skeleton/skeleton.component';
 
 const PAGE_SIZES = [5, 10, 20] as const;
@@ -22,7 +23,7 @@ const PAGE_SIZES = [5, 10, 20] as const;
 @Component({
   selector: 'app-product-list',
   standalone: true,
-  imports: [CommonModule, FormsModule, SkeletonComponent],
+  imports: [CommonModule, FormsModule, ConfirmModalComponent, SkeletonComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './product-list.component.html',
   styleUrls: ['./product-list.component.scss'],
@@ -42,6 +43,7 @@ export class ProductListComponent implements OnInit {
   readonly pageSize = signal<number>(PAGE_SIZES[0]);
 
   readonly openMenuId = signal<string | null>(null);
+  readonly productToDelete = signal<Product | null>(null);
 
   readonly filtered = computed(() => {
     const term = this.search().trim().toLowerCase();
@@ -112,6 +114,37 @@ export class ProductListComponent implements OnInit {
     if (this.openMenuId() !== null) {
       this.closeMenu();
     }
+  }
+
+  askDelete(product: Product): void {
+    this.closeMenu();
+    this.productToDelete.set(product);
+  }
+
+  cancelDelete(): void {
+    this.productToDelete.set(null);
+  }
+
+  confirmDelete(): void {
+    const product = this.productToDelete();
+    if (!product) {
+      return;
+    }
+    this.productService
+      .delete(product.id)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: () => {
+          this.products.update((list) =>
+            list.filter((p) => p.id !== product.id)
+          );
+          this.toast.success(`Producto "${product.name}" eliminado.`);
+          this.productToDelete.set(null);
+        },
+        error: () => {
+          this.productToDelete.set(null);
+        },
+      });
   }
 
   trackById(_index: number, product: Product): string {
