@@ -1,0 +1,15 @@
+.app-header {
+  background: var(--brand);
+  padding: 1rem 1.5rem;
+}
+.app-header__brand {
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--ink);
+  text-decoration: none;
+  letter-spacing: 0.5px;
+}
+.app-main {
+  min-height: calc(100vh - 56px);
+  background: #f9fafb;
+}

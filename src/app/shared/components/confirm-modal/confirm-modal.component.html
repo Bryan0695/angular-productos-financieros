@@ -1,0 +1,19 @@
+<div class="overlay" (click)="onCancel()">
+  <div
+    class="modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="confirm-modal-message"
+    (click)="$event.stopPropagation()"
+  >
+    <p id="confirm-modal-message" class="modal__message">{{ message }}</p>
+    <div class="modal__actions">
+      <button type="button" class="btn btn--ghost" (click)="onCancel()">
+        {{ cancelText }}
+      </button>
+      <button type="button" class="btn btn--primary" (click)="onConfirm()">
+        {{ confirmText }}
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,12 @@
+<div class="toast-stack" aria-live="polite">
+  <div
+    *ngFor="let t of toasts()"
+    class="toast"
+    [class.toast--success]="t.kind === 'success'"
+    [class.toast--error]="t.kind === 'error'"
+    [class.toast--info]="t.kind === 'info'"
+    (click)="toastService.dismiss(t.id)"
+  >
+    {{ t.message }}
+  </div>
+</div>
