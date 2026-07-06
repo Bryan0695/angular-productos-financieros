@@ -45,6 +45,8 @@ export class ProductListComponent implements OnInit {
   readonly openMenuId = signal<string | null>(null);
   readonly productToDelete = signal<Product | null>(null);
 
+  logoErrors: Record<string, boolean> = {};
+
   readonly filtered = computed(() => {
     const term = this.search().trim().toLowerCase();
     if (!term) {
@@ -145,6 +147,19 @@ export class ProductListComponent implements OnInit {
           this.productToDelete.set(null);
         },
       });
+  }
+
+  onLogoError(productId: string): void {
+    this.logoErrors[productId] = true;
+  }
+
+  getInitials(name: string): string {
+    return name
+      .trim()
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((word) => word.charAt(0).toUpperCase())
+      .join('');
   }
 
   trackById(_index: number, product: Product): string {

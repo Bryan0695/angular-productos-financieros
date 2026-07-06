@@ -127,7 +127,7 @@ export class ProductFormComponent implements OnInit {
       id: (this.isEdit() ? this.editingId : raw.id) ?? '',
       name: raw.name!,
       description: raw.description!,
-      logo: raw.logo!,
+      logo: raw.logo!.trim(),
       date_release: raw.date_release!,
       date_revision: raw.date_revision!,
     };

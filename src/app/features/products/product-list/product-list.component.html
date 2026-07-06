@@ -51,7 +51,20 @@
         <tr *ngFor="let p of visible(); trackBy: trackById">
           <td>
             <div class="logo-cell">
-              <img class="logo" [src]="p.logo" [alt]="p.name" />
+              <img
+                *ngIf="!logoErrors[p.id]"
+                class="logo"
+                [src]="p.logo"
+                (error)="onLogoError(p.id)"
+                [alt]="p.name"
+              />
+              <div
+                *ngIf="logoErrors[p.id]"
+                class="avatar-fallback"
+                [attr.aria-label]="p.name"
+              >
+                {{ getInitials(p.name) }}
+              </div>
             </div>
           </td>
           <td>{{ p.name }}</td>
