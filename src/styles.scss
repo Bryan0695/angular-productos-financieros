@@ -1,0 +1,29 @@
+:root {
+  --brand: #ffdd00;
+  --ink: #1f2937;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --gray-300: #d1d5db;
+  --gray-500: #6b7280;
+  --gray-700: #374151;
+  --danger: #dc2626;
+  --surface: #fff;
+  --border: #eef0f2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: var(--ink);
+  background: #f9fafb;
+}
+
+button {
+  font-family: inherit;
+}
