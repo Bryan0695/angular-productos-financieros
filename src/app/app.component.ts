@@ -1,10 +1,11 @@
 import { Component } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
+import { ToastComponent } from '@shared/components/toast/toast.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, RouterLink],
+  imports: [RouterOutlet, RouterLink, ToastComponent],
   template: `
     <header class="app-header">
       <a routerLink="/products" class="app-header__brand">Banco</a>
@@ -12,6 +13,7 @@ import { RouterLink, RouterOutlet } from '@angular/router';
     <main class="app-main">
       <router-outlet></router-outlet>
     </main>
+    <app-toast></app-toast>
   `,
   styles: [
     `
