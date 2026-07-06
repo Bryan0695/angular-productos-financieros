@@ -1,0 +1,139 @@
+<section class="form-page">
+  <div class="card">
+    <h1 class="card__title">
+      {{ isEdit() ? 'Editar Producto' : 'Formulario de Registro' }}
+    </h1>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="grid">
+        <!-- ID -->
+        <div class="field">
+          <label for="id">ID</label>
+          <input
+            id="id"
+            type="text"
+            formControlName="id"
+            [class.invalid]="hasError('id', 'required') || hasError('id', 'minlength') || hasError('id', 'maxlength') || hasError('id', 'idExists')"
+          />
+          <small class="hint" *ngIf="idPending">Verificando ID...</small>
+          <small class="error" *ngIf="hasError('id', 'required')">
+            El ID es requerido.
+          </small>
+          <small class="error" *ngIf="hasError('id', 'minlength')">
+            Mínimo 3 caracteres.
+          </small>
+          <small class="error" *ngIf="hasError('id', 'maxlength')">
+            Máximo 10 caracteres.
+          </small>
+          <small class="error" *ngIf="hasError('id', 'idExists')">
+            El ID ya existe.
+          </small>
+        </div>
+
+        <!-- Nombre -->
+        <div class="field">
+          <label for="name">Nombre</label>
+          <input
+            id="name"
+            type="text"
+            formControlName="name"
+            [class.invalid]="hasError('name', 'required') || hasError('name', 'minlength') || hasError('name', 'maxlength')"
+          />
+          <small class="error" *ngIf="hasError('name', 'required')">
+            El nombre es requerido.
+          </small>
+          <small class="error" *ngIf="hasError('name', 'minlength')">
+            Mínimo 5 caracteres.
+          </small>
+          <small class="error" *ngIf="hasError('name', 'maxlength')">
+            Máximo 100 caracteres.
+          </small>
+        </div>
+
+        <!-- Descripción -->
+        <div class="field">
+          <label for="description">Descripción</label>
+          <input
+            id="description"
+            type="text"
+            formControlName="description"
+            [class.invalid]="hasError('description', 'required') || hasError('description', 'minlength') || hasError('description', 'maxlength')"
+          />
+          <small class="error" *ngIf="hasError('description', 'required')">
+            La descripción es requerida.
+          </small>
+          <small class="error" *ngIf="hasError('description', 'minlength')">
+            Mínimo 10 caracteres.
+          </small>
+          <small class="error" *ngIf="hasError('description', 'maxlength')">
+            Máximo 200 caracteres.
+          </small>
+        </div>
+
+        <!-- Logo -->
+        <div class="field">
+          <label for="logo">Logo</label>
+          <input
+            id="logo"
+            type="text"
+            formControlName="logo"
+            [class.invalid]="hasError('logo', 'required')"
+          />
+          <small class="error" *ngIf="hasError('logo', 'required')">
+            El logo es requerido.
+          </small>
+        </div>
+
+        <!-- Fecha Liberación -->
+        <div class="field">
+          <label for="date_release">Fecha de Liberación</label>
+          <input
+            id="date_release"
+            type="date"
+            formControlName="date_release"
+            [class.invalid]="hasError('date_release', 'required') || hasError('date_release', 'dateInPast')"
+          />
+          <small class="error" *ngIf="hasError('date_release', 'required')">
+            La fecha de liberación es requerida.
+          </small>
+          <small class="error" *ngIf="hasError('date_release', 'dateInPast')">
+            La fecha debe ser hoy o posterior.
+          </small>
+        </div>
+
+        <!-- Fecha Revisión -->
+        <div class="field">
+          <label for="date_revision">Fecha de Revisión</label>
+          <input
+            id="date_revision"
+            type="date"
+            formControlName="date_revision"
+            [class.invalid]="hasError('date_revision', 'required') || (form.touched && form.hasError('oneYearAfter'))"
+          />
+          <small class="error" *ngIf="hasError('date_revision', 'required')">
+            La fecha de revisión es requerida.
+          </small>
+          <small
+            class="error"
+            *ngIf="!hasError('date_revision', 'required') && form.touched && form.hasError('oneYearAfter')"
+          >
+            Debe ser exactamente un año después de la fecha de liberación.
+          </small>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn btn--ghost" (click)="reset()">
+          Reiniciar
+        </button>
+        <button
+          type="submit"
+          class="btn btn--primary"
+          [disabled]="form.invalid || submitting()"
+        >
+          {{ isEdit() ? 'Guardar' : 'Agregar' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</section>
